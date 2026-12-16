@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dear Nevrine — Graveyard of My Dreams on the Moon</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="A single-page night-sky memorial site titled 'Graveyard of My Dreams on the Moon.' A fixed 'Dear Nevrine' letterhead stays in the top-left while fourteen epitaph plots, each carrying one paragraph of a love letter, rise into view down a starlit lunar graveyard. A lunar-property deed certificate for 'Lacus Somniorum' appears near the closing plot. Ambient twinkling stars, a drifting moon, and a unique small animation (candle, hourglass, thread, bloom, etc.) accompany each plot.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Work+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky-top:#020203; --sky-bot:#070a16; --stone:#c9cdd6; --stone-dim:#7d8496;
+  --ink:#e9ecf3; --ink-dim:#9aa2b8; --glow:#9fb3d9; --gold:#cbb27a;
+  color-scheme: dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:inherit;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  background:linear-gradient(180deg,var(--sky-top),var(--sky-bot) 40%,#0d1120 100%);
+  color:var(--ink); font-family:'Work Sans',sans-serif; font-weight:300;
+  overflow-x:hidden; position:relative; min-height:100%;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);
+  background:var(--sky-top);z-index:50}
+h1,h2,.serif{font-family:'Cormorant Garamond',serif}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;
+  animation:twinkleDrift var(--dur,5s) ease-in-out infinite;opacity:.3}
+@keyframes twinkleDrift{0%,100%{opacity:.15;transform:translate(0,0)}50%{opacity:.9;transform:translate(var(--dx,10px),var(--dy,-10px))}}
+.brand{position:fixed;top:calc(1.2rem + env(safe-area-inset-top,0px));left:1.3rem;z-index:40;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,2.6vw,1.5rem);
+  color:var(--ink);letter-spacing:.02em;text-shadow:0 0 14px rgba(159,179,217,.45)}
+.hero{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 3rem}
+.moon{width:clamp(96px,22vw,180px);height:clamp(96px,22vw,180px);border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#f6f3ea,#d9d6cc 55%,#aba894 100%);
+  box-shadow:0 0 70px rgba(230,228,210,.35), inset -14px -10px 30px rgba(0,0,0,.35),
+    inset 18px 10px 18px rgba(255,255,255,.4);
+  animation:drift 9s ease-in-out infinite; position:relative; margin-bottom:2.2rem}
+.moon::before,.moon::after{content:"";position:absolute;border-radius:50%;background:rgba(0,0,0,.18)}
+.moon::before{width:22%;height:22%;top:28%;left:22%}
+.moon::after{width:14%;height:14%;top:58%;left:55%}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.bg-moon{position:fixed;top:14%;right:7%;width:64px;height:64px;border-radius:50%;z-index:0;opacity:.8;
+  background:radial-gradient(circle at 34% 30%,#f6f3ea,#d9d6cc 55%,#aba894 100%);
+  box-shadow:0 0 40px rgba(230,228,210,.3), inset -8px -6px 16px rgba(0,0,0,.35), inset 10px 6px 10px rgba(255,255,255,.4);
+  animation:drift 10s ease-in-out infinite}
+.hero h1{font-size:clamp(1.9rem,5.5vw,3.4rem);font-weight:600;line-height:1.15;max-width:18ch}
+.hero p{margin-top:1rem;color:var(--ink-dim);font-size:clamp(.85rem,2vw,1rem);letter-spacing:.03em}
+.cue{margin-top:3rem;width:1px;height:46px;background:linear-gradient(var(--glow),transparent);
+  animation:pulseLine 2.4s ease-in-out infinite}
+@keyframes pulseLine{0%,100%{opacity:.25}50%{opacity:1}}
+
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:2rem 1.4rem 4rem}
+.plot{position:relative;margin:0 auto 8vh;padding:2.2rem 1.8rem 1.8rem;max-width:62ch;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.08); border-top-left-radius:90px; border-top-right-radius:90px;
+  border-bottom-left-radius:6px; border-bottom-right-radius:6px;
+  opacity:0; transform:translateY(28px); transition:opacity 1s ease, transform 1s ease;
+}
+.plot.in{opacity:1;transform:none}
+.glyph{font-size:1.9rem;display:block;text-align:center;margin-bottom:.9rem;line-height:1}
+.plot p{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,2.3vw,1.28rem);
+  line-height:1.65;color:var(--stone);text-align:left}
+.plot p::first-letter{font-size:1.5em;color:var(--gold)}
+
+/* motifs */
+.m-dove .glyph{animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(6px) rotate(4deg)}}
+.m-candle .glyph{animation:flicker 2.2s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:1;transform:scale(1)}45%{opacity:.6;transform:scale(.93)}55%{opacity:.9}}
+.m-quill .glyph{animation:write 3.4s ease-in-out infinite}
+@keyframes write{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-5px) rotate(-6deg)}}
+.m-helmet .glyph{animation:bump 2.6s ease-in-out infinite}
+@keyframes bump{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.m-deed .glyph{animation:glowPulse 3s ease-in-out infinite}
+@keyframes glowPulse{0%,100%{filter:drop-shadow(0 0 0 rgba(203,178,122,0))}50%{filter:drop-shadow(0 0 10px rgba(203,178,122,.8))}}
+.m-coffin .glyph{animation:settle 4s ease-in-out infinite}
+@keyframes settle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(3px) rotate(-2deg)}}
+.m-hourglass .glyph{animation:tip 3.2s ease-in-out infinite}
+@keyframes tip{0%,50%,100%{transform:rotate(0)}25%{transform:rotate(178deg)}}
+.m-whisper .glyph{animation:fadepulse 3s ease-in-out infinite}
+@keyframes fadepulse{0%,100%{opacity:.5}50%{opacity:1}}
+.m-thread .glyph{animation:tangle 4.2s ease-in-out infinite}
+@keyframes tangle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.m-sun .glyph{animation:rise 5s ease-in-out infinite}
+@keyframes rise{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.08)}}
+.m-mountain .glyph{animation:stand 6s ease-in-out infinite}
+@keyframes stand{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.m-wish .glyph{animation:sparkle 2.4s ease-in-out infinite}
+@keyframes sparkle{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+.m-letter .glyph{animation:drift2 4s ease-in-out infinite}
+@keyframes drift2{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(3deg)}}
+.m-bloom .glyph{animation:bloom 3.6s ease-in-out infinite}
+@keyframes bloom{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+
+.deed-frame{display:block;max-width:280px;width:72%;margin:0 auto 1rem;border-radius:3px;
+  border:1px solid rgba(203,178,122,.5); box-shadow:0 0 26px rgba(203,178,122,.25);
+  filter:sepia(.12) brightness(.96)}
+.deed-cap{display:block;text-align:center;font-size:.72rem;letter-spacing:.08em;color:var(--gold);
+  margin:-.4rem 0 1.1rem; font-style:italic; font-family:'Cormorant Garamond',serif}
+
+footer{position:relative;z-index:1;text-align:center;padding:3rem 1.5rem 4rem;color:var(--ink-dim);
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(.95rem,2.4vw,1.1rem)}
+footer span{display:block;margin-top:.6rem;font-size:.75rem;color:#5b6176;font-style:normal;letter-spacing:.05em}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s !important;transition-duration:.001s !important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="bg-moon"></div>
+<div class="brand">Dear Nevrine</div>
+
+<section class="hero">
+  <div class="moon"></div>
+  <h1>Graveyard of My Dreams</h1>
+  <p>Lacus Somniorum · Lake of Dreams</p>
+  <div class="cue"></div>
+</section>
+
+<main id="yard"></main>
+
+<footer>
+  "Do not visit the grave after my death.<br>Visit the places I waited for you; that's where I died."
+  <span>LACUS SOMNIORUM — TRACT 15A — PARCEL 4947</span>
+</footer>
+
+<script>
+const moments = [
+{m:"dove",g:"🕊️",t:"When I first met you, you passed like a breeze; to be honest, I did not even bother to think of you. Until it was the day of the internship. I was not even interested in it, but slowly, as time passed by, I realised you were just like me. Extrovertedly shy, beautifully ugly(sometimes), and someone who preserves memories and survives on them."},
+{m:"candle",g:"🕯️",t:"Sometimes I feel I have flawed memory management. I do not remember what is written in bare acts, laws, rules and procedures. But I remember how we were drenched in rain, the sandwich you bought me, the bike rides, the ice creams. How you told me not to click your photos, yet I did, candidly. I am a very confident man when it comes to academics, profession or simple life."},
+{m:"quill",g:"✒️",t:"I share my notes with everyone, knowing some might actually score more than me. I build CVs for others, knowing that they might take up a job that I need. But I do it regardless, just to see whether I really care about these things or not. And the answer is no. I do not care about any of these if I have you. And that is the reason why I never had you."},
+{m:"helmet",g:"⛑️",t:"My Attendance was beyond 95% when you used to talk to me, it dropped to barely 75%, when you had him in your life. I desperately wanted to steal you from him. And I chose the way that never actually works in real life. I thought if I loved you more, yearned for you more, maybe. Maybe one day, I might have you. From simple things like buying a helmet, taking petty loans, which were worth 2x the money I had in my pocket, or waking up entire nights to prepare notes for your All India Bar Examination, to travelling hundreds of kilometres and spending nights on the floors of a temple, just to have a cup of coffee with you."},
+{m:"deed",g:"🌙",t:"I was 21 when I dreamt of you. It is almost 6 years since then. I once penned a poem for you that said, “If a flower grew at every place I waited for you, your city would be a garden”. Do you know where else flowers grow the most? Where people wait for eternity. A graveyard. In all the poetry that I wrote to you, for you, I have always compared you to the moon. Maybe because you were as beautiful as it is, maybe because you were as shiny as it is or maybe because I am, my feelings are as lifeless to you as the moon is. So I bought a piece of the moon for you.",deed:true},
+{m:"coffin",g:"⚰️",t:"I could have built a small home on it, with lots of flowers(tulips), a big garden, and 2 dogs on a small moon mountain, just as I have always dreamt with you. Or a beach, with a big lawn where we could have enjoyed our sunset, exactly how you wanted, my dear sunset. But it will be a graveyard. Of my dreams, emotions and love. There are a billion moments I dreamt of, never lived. I will be burying all of that there. Winds erase traces of the past on dunes. There are no winds on the moon. The moon will be a witness to my testimony. It will preserve my grave of dreams."},
+{m:"hourglass",g:"⏳",t:"I will bury everything there: how I felt when you told me about him, how I felt when I saw him with you. And how I waited and waited and waited. I wanted you to be my first of all the things I never had. You told me you cried when you hugged him and how you healed. I cried too, for years. No one was there for me. I was hoarding when you had all the confessions, conversations, emotions, laughs and cries with him. I was hoarding it inside me. So that when the time comes, which never did, I would tell you all the stories that I have. All the laughs that never came out. I told you once that I haven't cried in years. My tears were looking for your shoulders; now they've dried. I too had opportunities, chances and occasions when I could have left yearning for you."},
+{m:"whisper",g:"💬",t:"I even forced myself to quit your obsession; maybe talking to other women would help, but everyone I talked to, I talked about you. “You are the second most beautiful woman after Nevrine” or “You might be kind to me, but never be as kind as Nevrine”; in the end, I realised that I was the one who made mistakes. I was not even a sentence in your book, and I made you my story. This graveyard on the moon will remember my story."},
+{m:"thread",g:"🧵",t:"I cannot hate you; how can I hate the person for whom I waited so long? The Chinese theory of red strings of destiny says that if two people are destined to be with one another, no matter how much worldly things try, they stay together. I thought maybe one day I would tie us in those strings. I am sure he is a great guy, and you both are meant to be together forever. And now I accept it, and I will wait again. But this time, for someone who is tied to me. I will create new stories, newer poetry, and hoard all the tears from my office stress, career tensions and life traumas, and I will open the floodgates on her shoulders."},
+{m:"sun",g:"☀️",t:"I am buying you a piece of moon; she will be my sun. I will not have a checklist for her. I will love her beauty, but I will love her imperfections more. I will not yearn for her; I will earn her. But I will not change the good parts of me, even if I have to lose her. She will be on top of my priority list, and the list would end there. I would only raise my hands to wipe her tears. It would not matter to me; all the reasons why I should love her. I would love her, despite all the reasons not to. People admire me because of my intelligence; I was able to see the shock on people's faces when I used to answer questions in class. Answering 7th-semester questions in 3rd. Professors said I was made for the judiciary; friends asked how I studied. You thought I was gifted. I wasn't always like this. I failed in 11th grade and repeated it. I was the worst scholar you'd find. Yet I changed myself upside down. I did what was impossible. You won't remember; I do. When we used to be on calls in 2nd year, you said you came here only because you wanted to leave your city; otherwise, you would have chosen any other college. This college has no placements. And I said, I will get a placement for you. You laughed; I was serious. That was 1 day before you told me about him."},
+{m:"mountain",g:"⛰️",t:"I moved mountains and kept my promise. Did unprecedented things. At college fests, I wanted to dance with you (I never dance), sing for you. But never attended any functions where you weren't there, saving all my firsts for you. But it all ends here. I am releasing myself from this vicious cycle of tears, hope and heartbreak."},
+{m:"wish",g:"🕊️",t:"But I don't wish ill on you. How can I? I wish you got the man you love. He comes on a white horse or a fancy Mercedes. Lifts you, takes you with him to a palace. I hope you get everything you want. But I, being selfish, wish for something better for myself. I wish for a person who would love me. I want a person who would wait for me, yearn for me. Just the way I kept doing for you. I would not make her wait or yearn. If on the job, I will take leave, if I am at some other place, I would leave whatever I am stuck with and come to her. Because I know how some pieces of your life die when you wait for someone, knowing that they would not come, but have so much hope, so much belief that it becomes a matter of faith, and you become religion. You almost made me an atheist."},
+{m:"letter",g:"✉️",t:"This is the first letter I am writing to you. There are a million letters, already written, which never found their address. I will slowly, with time, erase your name from it. It will be painful, but I will. And I will post it to someone who would be waiting for it. Shaking her legs, biting her nails, just like I did. I will become the man of her dreams, but before that I will become the man of my dreams."},
+{m:"bloom",g:"🌸",t:"As I said earlier, if a flower grew everywhere I waited for you, your city could be a garden. Flowers do grow, naturally, on graves, in the honour of things that are buried underneath. The graveyard that I built on the moon is in a place called “Lake of Dreams” in Latin: Lacus Somniorum. But you don't need to go there to pay your condolences. I read somewhere on the internet, “Do not visit the grave after my death. Visit the places I waited for you; that's where I died.”"},
+];
+
+const yard = document.getElementById('yard');
+moments.forEach(mo=>{
+  const el = document.createElement('div');
+  el.className = 'plot m-'+mo.m;
+  let inner = '<span class="glyph">'+mo.g+'</span>';
+  if(mo.deed){
+    inner += '<img class="deed-frame" alt="Lunar property deed, Lacus Somniorum, Tract 15A" src="/_blob/ff29a1900c22b2c0f1eefca1699d469f">';
+    inner += '<span class="deed-cap">The deed to Lacus Somniorum</span>';
+  }
+  const p = document.createElement('p');
+  p.textContent = mo.t;
+  el.innerHTML = inner;
+  el.appendChild(p);
+  yard.appendChild(el);
+});
+
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.plot').forEach(p=>io.observe(p));
+
+const starField = document.getElementById('stars');
+for(let i=0;i<90;i++){
+  const s = document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=(Math.random()*4)+'s';
+  s.style.setProperty('--dur',(4+Math.random()*6)+'s');
+  s.style.setProperty('--dx',(Math.random()*50-25)+'px');
+  s.style.setProperty('--dy',(Math.random()*40-20)+'px');
+  s.style.width=s.style.height=(Math.random()<.15?'3px':'1.5px');
+  starField.appendChild(s);
+}
+</script>
+</body>
+</html>
